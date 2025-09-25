@@ -55,7 +55,7 @@ const MainApp = () => {
   if (isAdminOrJefatura) {
     return (
       <div className="container mt-5 text-white">
-        <div className="d-flex justify-content-end mb-4">
+        <div className="d-flex justify-content-center mb-5">
           <button className="btn btn-danger" onClick={handleLogout}>
             Cerrar Sesión</button>
         </div>
@@ -153,7 +153,7 @@ const MainApp = () => {
 
   return (
     <div className="container mt-5 text-white">
-      <div className="d-flex justify-content-end mb-4">
+      <div className="d-flex justify-content-center mb-5">
         <button className="btn btn-danger" onClick={handleLogout}>
           Cerrar Sesión</button>
       </div>
@@ -184,8 +184,8 @@ const MainApp = () => {
           <div className="bg-dark p-4 rounded mt-4">
             <h3>Ver Lista de Libros</h3>
             <p>Aquí se mostrará la lista de libros.</p>
-            <button 
-              className="btn btn-info w-100 mt-2" 
+            <button
+              className="btn btn-info w-100 mt-2"
               onClick={() => setShowBookList(true)}>
               Ver Lista de Libros
             </button>
@@ -193,8 +193,8 @@ const MainApp = () => {
           <div className="bg-dark p-4 rounded mt-4">
             <h3>Agregar Nuevo Libro</h3>
             <p>Aquí irá el formulario para añadir nuevos libros.</p>
-            <button 
-              className="btn btn-info w-100 mt-2" 
+            <button
+              className="btn btn-info w-100 mt-2"
               onClick={() => setShowAddBookForm(true)}>
               Agregar Nuevo Libro
             </button>
