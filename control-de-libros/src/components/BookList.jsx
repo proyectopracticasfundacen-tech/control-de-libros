@@ -71,6 +71,10 @@ const BookList = ({ onReturn, onEdit }) => {
     }
   };
 
+  const handleEdit = (book) => {
+    onEdit(book);
+  };
+
   if (loading) {
     return <p className="text-white text-center mt-4">Cargando libros...</p>;
   }
@@ -117,18 +121,16 @@ const BookList = ({ onReturn, onEdit }) => {
                 <p className="mb-1"><strong>Tipo de Libro:</strong> {bookTypes[book.tipoLibroId]}</p>
                 <p className="mb-1"><strong>Rango:</strong> {book.rango.inicio} - {book.rango.fin}</p>
                 <p className="mb-1"><strong>Año:</strong> {book.año}</p>
-                <p className="mb-1"><strong>Ubicación:</strong> Columna {book.ubicacion.Columna}, Pasillo {book.ubicacion.pasillo}, Fila {book.ubicacion.fila}, Número de libro {book.ubicacion.NumeroDeLibro}</p>
+                <p className="mb-1"><strong>Ubicación:</strong> Pasillo {book.ubicacion.pasillo}, Fila {book.ubicacion.fila}, Columna {book.ubicacion.Columna}, Número de libro {book.ubicacion.NumeroDeLibro}</p>
               </div>
               <div>
+                <button className="btn btn-warning btn-sm me-2" onClick={() => handleEdit(book)}>
+                  Editar
+                </button>
                 {canModify && (
-                  <>
-                    <button className="btn btn-warning btn-sm me-2" onClick={() => onEdit(book)}>
-                      Editar
-                    </button>
-                    <button className="btn btn-danger btn-sm" onClick={() => handleDelete(book.id)}>
-                      Eliminar
-                    </button>
-                  </>
+                  <button className="btn btn-danger btn-sm" onClick={() => handleDelete(book.id)}>
+                    Eliminar
+                  </button>
                 )}
               </div>
             </li>

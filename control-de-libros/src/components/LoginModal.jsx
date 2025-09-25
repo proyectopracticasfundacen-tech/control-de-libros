@@ -14,7 +14,17 @@ const LoginModal = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
+  const allowedDomains = ['@hotmail.com', '@gmail.com', '@yahoo.com', '@fundacen.org'];
+
   const handleRegister = async () => {
+    // Validar el dominio del correo electrónico con la lista de permitidos
+    const isDomainAllowed = allowedDomains.some(domain => email.endsWith(domain));
+    
+    if (!isDomainAllowed) {
+      alert("Solo se permiten correos de dominios específicos como Gmail, Hotmail, Yahoo o fundacen.org.");
+      return;
+    }
+
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;

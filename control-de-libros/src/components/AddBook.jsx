@@ -15,7 +15,7 @@ const AddBook = ({ onBookAdded, onCancel }) => {
       areaId: '',
       fila: '',
       pasillo: '',
-      NumeroDeLibro: '' // <-- Nuevo campo
+      NumeroDeLibro: ''
     }
   });
 
@@ -53,6 +53,18 @@ const AddBook = ({ onBookAdded, onCancel }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      // Validación simple para asegurar que todos los campos obligatorios tienen un valor
+      if (
+        !formData.rango.inicio || !formData.rango.fin || 
+        !formData.tipoLibroId || !formData.año ||
+        !formData.ubicacion.areaId || !formData.ubicacion.pasillo ||
+        !formData.ubicacion.fila || !formData.ubicacion.Columna ||
+        !formData.ubicacion.NumeroDeLibro
+      ) {
+        alert("Por favor, completa todos los campos obligatorios.");
+        return;
+      }
+      
       await addDoc(collection(db, 'libros'), formData);
       alert('¡Libro agregado exitosamente!');
       onBookAdded();
@@ -72,11 +84,11 @@ const AddBook = ({ onBookAdded, onCancel }) => {
         <div className="row mb-3">
           <div className="col">
             <label className="form-label">Rango - Inicio</label>
-            <input type="text" className="form-control" value={formData.rango.inicio} onChange={(e) => handleChange(e, 'rango', 'inicio')} />
+            <input type="text" className="form-control" value={formData.rango.inicio} onChange={(e) => handleChange(e, 'rango', 'inicio')} required />
           </div>
           <div className="col">
             <label className="form-label">Rango - Fin</label>
-            <input type="text" className="form-control" value={formData.rango.fin} onChange={(e) => handleChange(e, 'rango', 'fin')} />
+            <input type="text" className="form-control" value={formData.rango.fin} onChange={(e) => handleChange(e, 'rango', 'fin')} required />
           </div>
         </div>
         <div className="mb-3">
@@ -97,7 +109,7 @@ const AddBook = ({ onBookAdded, onCancel }) => {
         </div>
         <div className="mb-3">
           <label className="form-label">Año</label>
-          <input type="number" name="año" className="form-control" value={formData.año} onChange={handleChange} />
+          <input type="number" name="año" className="form-control" value={formData.año} onChange={handleChange} required />
         </div>
         <hr />
         <h4>Ubicación</h4>
@@ -120,22 +132,22 @@ const AddBook = ({ onBookAdded, onCancel }) => {
           </div>
           <div className="col">
             <label className="form-label">Pasillo</label>
-            <input type="number" className="form-control" value={formData.ubicacion.pasillo} onChange={(e) => handleChange(e, 'ubicacion', 'pasillo')} />
+            <input type="number" className="form-control" value={formData.ubicacion.pasillo} onChange={(e) => handleChange(e, 'ubicacion', 'pasillo')} required />
           </div>
         </div>
         <div className="row mb-3">
           <div className="col">
             <label className="form-label">Fila</label>
-            <input type="number" className="form-control" value={formData.ubicacion.fila} onChange={(e) => handleChange(e, 'ubicacion', 'fila')} />
+            <input type="number" className="form-control" value={formData.ubicacion.fila} onChange={(e) => handleChange(e, 'ubicacion', 'fila')} required />
           </div>
           <div className="col">
             <label className="form-label">Columna</label>
-            <input type="number" className="form-control" value={formData.ubicacion.Columna} onChange={(e) => handleChange(e, 'ubicacion', 'Columna')} />
+            <input type="number" className="form-control" value={formData.ubicacion.Columna} onChange={(e) => handleChange(e, 'ubicacion', 'Columna')} required />
           </div>
         </div>
         <div className="mb-3">
             <label className="form-label">Número de Libro</label>
-            <input type="number" className="form-control" value={formData.ubicacion.NumeroDeLibro} onChange={(e) => handleChange(e, 'ubicacion', 'NumeroDeLibro')} />
+            <input type="number" className="form-control" value={formData.ubicacion.NumeroDeLibro} onChange={(e) => handleChange(e, 'ubicacion', 'NumeroDeLibro')} required />
         </div>
         <button type="submit" className="btn btn-primary w-100 mt-3">Guardar Libro</button>
       </form>

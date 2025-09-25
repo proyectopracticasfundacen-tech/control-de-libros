@@ -6,6 +6,9 @@ import UserManagement from './UserManagement';
 import AddBook from './AddBook';
 import BookList from './BookList';
 import EditBook from './EditBook';
+import AddArea from './AddArea';
+import AreaList from './AreaList';
+import EditArea from './EditArea';
 
 const MainApp = () => {
   const { currentUser } = useAuth();
@@ -13,6 +16,9 @@ const MainApp = () => {
   const [showBookList, setShowBookList] = useState(false);
   const [showAddBookForm, setShowAddBookForm] = useState(false);
   const [bookToEdit, setBookToEdit] = useState(null);
+  const [showAddAreaForm, setShowAddAreaForm] = useState(false);
+  const [showAreaList, setShowAreaList] = useState(false);
+  const [areaToEdit, setAreaToEdit] = useState(null);
 
   const handleLogout = async () => {
     try {
@@ -75,6 +81,25 @@ const MainApp = () => {
             }}
             onCancel={() => setBookToEdit(null)}
           />
+        ) : showAddAreaForm ? (
+          <AddArea onAreaAdded={() => setShowAddAreaForm(false)} onCancel={() => setShowAddAreaForm(false)} />
+        ) : showAreaList ? (
+          <AreaList 
+            onReturn={() => setShowAreaList(false)} 
+            onEdit={(area) => {
+              setAreaToEdit(area);
+              setShowAreaList(false);
+            }}
+          />
+        ) : areaToEdit ? (
+          <EditArea 
+            area={areaToEdit} 
+            onAreaUpdated={() => {
+              setAreaToEdit(null);
+              setShowAreaList(true);
+            }}
+            onCancel={() => setAreaToEdit(null)}
+          />
         ) : (
           <>
             <div className="bg-dark p-4 rounded mt-4">
@@ -85,7 +110,7 @@ const MainApp = () => {
               </button>
             </div>
             <div className="bg-dark p-4 rounded mt-4">
-              <h3>Gestión de Libros</h3>
+              <h3>Ver Lista de Libros</h3>
               <p>Aquí puedes ver la lista de libros.</p>
               <button 
                 className="btn btn-info w-100 mt-2" 
@@ -100,6 +125,24 @@ const MainApp = () => {
                 className="btn btn-info w-100 mt-2" 
                 onClick={() => setShowAddBookForm(true)}>
                 Agregar Nuevo Libro
+              </button>
+            </div>
+            <div className="bg-dark p-4 rounded mt-4">
+              <h3>Ver Lista de Áreas</h3>
+              <p>Aquí podrás ver y gestionar las áreas para los libros.</p>
+              <button
+                className="btn btn-info w-100 mt-2"
+                onClick={() => setShowAreaList(true)}>
+                Ver Lista de Áreas
+              </button>
+            </div>
+            <div className="bg-dark p-4 rounded mt-4">
+              <h3>Agregar Nueva Área</h3>
+              <p>Aquí irá el formulario para añadir nuevas áreas.</p>
+              <button
+                className="btn btn-info w-100 mt-2"
+                onClick={() => setShowAddAreaForm(true)}>
+                Agregar Nueva Área
               </button>
             </div>
           </>
@@ -134,11 +177,13 @@ const MainApp = () => {
           }}
           onCancel={() => setBookToEdit(null)}
         />
+      ) : showAreaList ? (
+          <AreaList onReturn={() => setShowAreaList(false)} onEdit={() => {}} />
       ) : (
         <>
           <div className="bg-dark p-4 rounded mt-4">
-            <h3>Gestión de Libros</h3>
-            <p>Aquí puedes ver la lista de libros.</p>
+            <h3>Ver Lista de Libros</h3>
+            <p>Aquí se mostrará la lista de libros.</p>
             <button 
               className="btn btn-info w-100 mt-2" 
               onClick={() => setShowBookList(true)}>
@@ -152,6 +197,15 @@ const MainApp = () => {
               className="btn btn-info w-100 mt-2" 
               onClick={() => setShowAddBookForm(true)}>
               Agregar Nuevo Libro
+            </button>
+          </div>
+          <div className="bg-dark p-4 rounded mt-4">
+            <h3>Gestión de Áreas de Almacenamiento</h3>
+            <p>Aquí podrás ver las áreas para los libros.</p>
+            <button
+              className="btn btn-info w-100 mt-2"
+              onClick={() => setShowAreaList(true)}>
+              Ver Lista de Áreas
             </button>
           </div>
         </>
