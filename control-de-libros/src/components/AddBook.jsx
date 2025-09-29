@@ -9,6 +9,7 @@ const AddBook = ({ onBookAdded, onCancel }) => {
       inicio: ''
     },
     tipoLibroId: '',
+    mes: '', // <-- Nuevo campo 'mes'
     año: '',
     ubicacion: {
       Columna: '',
@@ -53,7 +54,6 @@ const AddBook = ({ onBookAdded, onCancel }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // Validación simple para asegurar que todos los campos obligatorios tienen un valor
       if (
         !formData.rango.inicio || !formData.rango.fin || 
         !formData.tipoLibroId || !formData.año ||
@@ -107,9 +107,15 @@ const AddBook = ({ onBookAdded, onCancel }) => {
             ))}
           </select>
         </div>
-        <div className="mb-3">
-          <label className="form-label">Año</label>
-          <input type="number" name="año" className="form-control" value={formData.año} onChange={handleChange} required />
+        <div className="row mb-3">
+          <div className="col">
+            <label className="form-label">Mes</label>
+            <input type="text" name="mes" className="form-control" value={formData.mes} onChange={handleChange} required />
+          </div>
+          <div className="col">
+            <label className="form-label">Año</label>
+            <input type="number" name="año" className="form-control" value={formData.año} onChange={handleChange} required />
+          </div>
         </div>
         <hr />
         <h4>Ubicación</h4>
@@ -146,8 +152,8 @@ const AddBook = ({ onBookAdded, onCancel }) => {
           </div>
         </div>
         <div className="mb-3">
-            <label className="form-label">Número de Libro</label>
-            <input type="number" className="form-control" value={formData.ubicacion.NumeroDeLibro} onChange={(e) => handleChange(e, 'ubicacion', 'NumeroDeLibro')} required />
+          <label className="form-label">Número de Libro</label>
+          <input type="number" className="form-control" value={formData.ubicacion.NumeroDeLibro} onChange={(e) => handleChange(e, 'ubicacion', 'NumeroDeLibro')} required />
         </div>
         <button type="submit" className="btn btn-primary w-100 mt-3">Guardar Libro</button>
       </form>

@@ -6,7 +6,7 @@ import useAuth from '../firebase/useAuth';
 const BookList = ({ onReturn, onEdit }) => {
   const { currentUser } = useAuth();
   const [books, setBooks] = useState([]);
-  const [bookTypes, setBookTypes] = useState([]);
+  const [bookTypes, setBookTypes] = useState({}); // Cambiado a objeto para un acceso más rápido
   const [loading, setLoading] = useState(true);
   const [filterType, setFilterType] = useState('');
   const [rangeSearch, setRangeSearch] = useState('');
@@ -19,15 +19,17 @@ const BookList = ({ onReturn, onEdit }) => {
 
   useEffect(() => {
     const fetchBookTypes = async () => {
-      const typesCollectionRef = collection(db, 'tiposDeLibros');
-      const typesSnapshot = await getDocs(typesCollectionRef);
-      const typesData = {};
-      const typesArray = [];
-      typesSnapshot.forEach(doc => {
-        typesData[doc.id] = doc.data().nombre;
-        typesArray.push({ id: doc.id, name: doc.data().nombre });
-      });
-      setBookTypes(typesArray);
+      try {
+        const typesCollectionRef = collection(db, 'tiposDeLibros');
+        const typesSnapshot = await getDocs(typesCollectionRef);
+        const typesData = {};
+        typesSnapshot.forEach(doc => {
+          typesData[doc.id] = doc.data().nombre;
+        });
+        setBookTypes(typesData);
+      } catch (error) {
+        console.error("Error al obtener los tipos de libro:", error);
+      }
     };
 
     let q;
@@ -93,8 +95,8 @@ const BookList = ({ onReturn, onEdit }) => {
             <label className="form-label">Tipo de Libro</label>
             <select className="form-select" value={filterType} onChange={(e) => setFilterType(e.target.value)}>
               <option value="">Todos</option>
-              {bookTypes.map((type) => (
-                <option key={type.id} value={type.id}>{type.name}</option>
+              {Object.keys(bookTypes).map((key) => (
+                <option key={key} value={key}>{bookTypes[key]}</option>
               ))}
             </select>
           </div>
@@ -120,8 +122,9 @@ const BookList = ({ onReturn, onEdit }) => {
               <div>
                 <p className="mb-1"><strong>Tipo de Libro:</strong> {bookTypes[book.tipoLibroId]}</p>
                 <p className="mb-1"><strong>Rango:</strong> {book.rango.inicio} - {book.rango.fin}</p>
+                <p className="mb-1"><strong>Mes:</strong> {book.mes ? book.mes : 'Sin Mes'} </p>
                 <p className="mb-1"><strong>Año:</strong> {book.año}</p>
-                <p className="mb-1"><strong>Ubicación:</strong> Pasillo {book.ubicacion.pasillo}, Fila {book.ubicacion.fila}, Columna {book.ubicacion.Columna}, Número de libro {book.ubicacion.NumeroDeLibro}</p>
+                <p className="mb-1"><strong>Ubicación:</strong> Columna {book.ubicacion.Columna}, Pasillo {book.ubicacion.pasillo}, Fila {book.ubicacion.fila}, Número de libro {book.ubicacion.NumeroDeLibro}</p>
               </div>
               <div>
                 <button className="btn btn-warning btn-sm me-2" onClick={() => handleEdit(book)}>

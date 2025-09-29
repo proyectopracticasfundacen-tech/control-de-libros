@@ -82,9 +82,15 @@ const EditBook = ({ book, onBookUpdated, onCancel }) => {
             ))}
           </select>
         </div>
-        <div className="mb-3">
-          <label className="form-label">Año</label>
-          <input type="number" name="año" className="form-control" value={formData.año} onChange={(e) => handleChange(e)} />
+        <div className="row mb-3">
+          <div className="col">
+            <label className="form-label">Mes</label>
+            <input type="text" name="mes" className="form-control" value={formData.mes} onChange={handleChange} required />
+          </div>
+          <div className="col">
+            <label className="form-label">Año</label>
+            <input type="number" name="año" className="form-control" value={formData.año} onChange={handleChange} required />
+          </div>
         </div>
         <hr />
         <h4>Ubicación</h4>
@@ -121,8 +127,8 @@ const EditBook = ({ book, onBookUpdated, onCancel }) => {
           </div>
         </div>
         <div className="mb-3">
-            <label className="form-label">Número de Libro</label>
-            <input type="number" className="form-control" value={formData.ubicacion.NumeroDeLibro} onChange={(e) => handleChange(e, 'ubicacion', 'NumeroDeLibro')} />
+          <label className="form-label">Número de Libro</label>
+          <input type="number" className="form-control" value={formData.ubicacion.NumeroDeLibro} onChange={(e) => handleChange(e, 'ubicacion', 'NumeroDeLibro')} />
         </div>
         <button type="submit" className="btn btn-primary w-100 mt-3">Actualizar Libro</button>
       </form>
